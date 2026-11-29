@@ -2,7 +2,8 @@ cmake_minimum_required(VERSION 3.28)
 
 set(TARGETS
         window
-;)
+        shapes
+)
 
 foreach(TARGET ${TARGETS})
     add_executable(${TARGET} ${TARGET}.cpp)

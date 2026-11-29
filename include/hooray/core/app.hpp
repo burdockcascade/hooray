@@ -1,8 +1,10 @@
 #pragma once
 
 #include "color.hpp"
+#include "../ecs/scene.hpp"
 #include <memory>
 #include <string>
+#include <vector>
 
 namespace hooray {
 
@@ -19,6 +21,8 @@ namespace hooray {
         App& set_fps_target(int fps);
         App& set_background_color(Color color);
 
+        Scene& create_scene(const std::string& name);
+
         int run();
 
     private:
@@ -27,6 +31,8 @@ namespace hooray {
         int height_ = 600;
         int target_fps_ = 60;
         Color bg_color_{colors::WHITE};
+        std::vector<std::unique_ptr<Scene>> scenes_;
+        Scene* active_scene_ = nullptr;
     };
 
 }

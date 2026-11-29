@@ -1,2 +1,8 @@
 #pragma once
-#include "app.hpp"
+
+#include "hooray/core/app.hpp"
+#include "hooray/ecs/camera2d.hpp"
+#include "hooray/core/color.hpp"
+#include "hooray/ecs/components.hpp"
+#include "hooray/ecs/layer2d.hpp"
+#include "hooray/ecs/scene.hpp"

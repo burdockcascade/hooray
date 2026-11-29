@@ -1,0 +1,138 @@
+#include "../include/hooray/ecs/layer2d.hpp"
+#include <raylib.h>
+#include <cmath>
+
+namespace hooray {
+
+    namespace {
+        constexpr ::Color to_raylib(Color c) noexcept {
+            return ::Color{c.r, c.g, c.b, c.a};
+        }
+
+        Vec2 apply_transform(Vec2 local, const Transform2D& tr) noexcept {
+            const float rad = tr.rotation * (DEG2RAD);
+            const float cos_r = std::cos(rad);
+            const float sin_r = std::sin(rad);
+
+            const float sx = local.x * tr.scale.x;
+            const float sy = local.y * tr.scale.y;
+
+            const float rx = sx * cos_r - sy * sin_r;
+            const float ry = sx * sin_r + sy * cos_r;
+
+            return Vec2{
+                .x = tr.position.x + rx,
+                .y = tr.position.y + ry
+            };
+        }
+    }
+
+    Layer2D::Layer2D(entt::registry& registry)
+        : registry_(registry) {}
+
+    Layer2D::RectBuilder& Layer2D::RectBuilder::set_size(float width, float height) {
+        auto& rect = registry_.get<RectShape>(entity_);
+        rect.width = width;
+        rect.height = height;
+        return *this;
+    }
+
+    Layer2D::CircleBuilder& Layer2D::CircleBuilder::set_radius(float radius) {
+        auto& circle = registry_.get<CircleShape>(entity_);
+        circle.radius = radius;
+        return *this;
+    }
+
+    Layer2D::TriangleBuilder& Layer2D::TriangleBuilder::set_points(Vec2 p0, Vec2 p1, Vec2 p2) {
+        auto& tri = registry_.get<TriangleShape>(entity_);
+        tri.points = {p0, p1, p2};
+        return *this;
+    }
+
+    Layer2D::RectBuilder Layer2D::spawn_rect() {
+        const auto entity = registry_.create();
+        registry_.emplace<Transform2D>(entity);
+        registry_.emplace<FillColor>(entity, WHITE);
+        registry_.emplace<RectShape>(entity);
+        return RectBuilder{registry_, entity};
+    }
+
+    Layer2D::CircleBuilder Layer2D::spawn_circle() {
+        const auto entity = registry_.create();
+        registry_.emplace<Transform2D>(entity);
+        registry_.emplace<FillColor>(entity, WHITE);
+        registry_.emplace<CircleShape>(entity);
+        return CircleBuilder{registry_, entity};
+    }
+
+    Layer2D::TriangleBuilder Layer2D::spawn_triangle() {
+        const auto entity = registry_.create();
+        registry_.emplace<Transform2D>(entity);
+        registry_.emplace<FillColor>(entity, WHITE);
+        registry_.emplace<TriangleShape>(entity);
+        return TriangleBuilder{registry_, entity};
+    }
+
+    void Layer2D::render() {
+        ::Camera2D rl_cam;
+        rl_cam.offset = ::Vector2{camera_.offset().x, camera_.offset().y};
+        rl_cam.target = ::Vector2{camera_.target().x, camera_.target().y};
+        rl_cam.rotation = camera_.rotation();
+        rl_cam.zoom = camera_.zoom();
+
+        BeginMode2D(rl_cam);
+
+        // Rectangles
+        auto rect_view = registry_.view<const Transform2D, const FillColor, const RectShape>();
+        for (const auto [entity, tr, fill, rect] : rect_view.each()) {
+            const float w = rect.width * tr.scale.x;
+            const float h = rect.height * tr.scale.y;
+            ::Rectangle rl_rect{
+                .x = tr.position.x,
+                .y = tr.position.y,
+                .width = w,
+                .height = h
+            };
+            DrawRectanglePro(rl_rect, ::Vector2{0.0f, 0.0f}, tr.rotation, to_raylib(fill.color));
+        }
+
+        // Circles
+        auto circle_view = registry_.view<const Transform2D, const FillColor, const CircleShape>();
+        for (const auto [entity, tr, fill, circle] : circle_view.each()) {
+            const float avg_scale = 0.5f * (tr.scale.x + tr.scale.y);
+            DrawCircleV(
+                ::Vector2{tr.position.x, tr.position.y},
+                circle.radius * avg_scale,
+                to_raylib(fill.color)
+            );
+        }
+
+        // Triangles (raylib DrawTriangle expects counter-clockwise winding in screen/2D space)
+        auto tri_view = registry_.view<const Transform2D, const FillColor, const TriangleShape>();
+        for (const auto [entity, tr, fill, tri] : tri_view.each()) {
+            const Vec2 a = apply_transform(tri.points[0], tr);
+            const Vec2 b = apply_transform(tri.points[1], tr);
+            const Vec2 c = apply_transform(tri.points[2], tr);
+
+            const float cross = (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+            if (cross > 0.0f) {
+                DrawTriangle(
+                    ::Vector2{a.x, a.y},
+                    ::Vector2{c.x, c.y},
+                    ::Vector2{b.x, b.y},
+                    to_raylib(fill.color)
+                );
+            } else {
+                DrawTriangle(
+                    ::Vector2{a.x, a.y},
+                    ::Vector2{b.x, b.y},
+                    ::Vector2{c.x, c.y},
+                    to_raylib(fill.color)
+                );
+            }
+        }
+
+        EndMode2D();
+    }
+
+}

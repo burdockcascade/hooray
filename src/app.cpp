@@ -1,9 +1,10 @@
 #include "hooray.hpp"
 #include <raylib.h>
+#include <utility>
 
 namespace hooray {
-    
-    App::App() {}
+
+    App::App() = default;
     App::~App() = default;
 
     App& App::set_title(const std::string& title) {
@@ -27,6 +28,16 @@ namespace hooray {
         return *this;
     }
 
+    Scene& App::create_scene(const std::string& name) {
+        auto scene = std::make_unique<Scene>(name);
+        Scene& ref = *scene;
+        scenes_.push_back(std::move(scene));
+        if (active_scene_ == nullptr) {
+            active_scene_ = &ref;
+        }
+        return ref;
+    }
+
     int App::run() {
         InitWindow(width_, height_, title_.c_str());
         SetTargetFPS(target_fps_);
@@ -41,6 +52,11 @@ namespace hooray {
         while (!WindowShouldClose()) {
             BeginDrawing();
             ClearBackground(ray_bg);
+
+            if (active_scene_ != nullptr) {
+                active_scene_->render();
+            }
+
             EndDrawing();
         }
 
@@ -48,4 +64,4 @@ namespace hooray {
         return 0;
     }
 
-}
+} // namespace hooray

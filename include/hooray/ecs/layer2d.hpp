@@ -1,0 +1,97 @@
+#pragma once
+
+#include "camera2d.hpp"
+#include "../core/color.hpp"
+#include "components.hpp"
+#include <entt/entt.hpp>
+#include <utility>
+
+namespace hooray {
+
+    class Layer2D {
+    public:
+        explicit Layer2D(entt::registry& registry);
+
+        template <typename Self>
+        class EntityBuilder {
+        public:
+            EntityBuilder(entt::registry& registry, entt::entity entity)
+                : registry_(registry), entity_(entity) {}
+
+            // Attach or replace any custom component, forwarding constructor args
+            template <typename Component, typename... Args>
+            Self& set(Args&&... args) {
+                registry_.emplace_or_replace<Component>(entity_, std::forward<Args>(args)...);
+                return static_cast<Self&>(*this);
+            }
+
+            // Common component helpers
+            Self& set_transform(Vec2 position, float rotation = 0.0f, Vec2 scale = {1.0f, 1.0f}) {
+                return set<Transform2D>(position, rotation, scale);
+            }
+
+            Self& set_position(float x, float y) {
+                auto& tr = registry_.get_or_emplace<Transform2D>(entity_);
+                tr.position = {x, y};
+                return static_cast<Self&>(*this);
+            }
+
+            Self& set_rotation(float degrees) {
+                auto& tr = registry_.get_or_emplace<Transform2D>(entity_);
+                tr.rotation = degrees;
+                return static_cast<Self&>(*this);
+            }
+
+            Self& set_scale(float sx, float sy) {
+                auto& tr = registry_.get_or_emplace<Transform2D>(entity_);
+                tr.scale = {sx, sy};
+                return static_cast<Self&>(*this);
+            }
+
+            Self& set_fill_color(Color color) {
+                return set<FillColor>(color);
+            }
+
+            [[nodiscard]] entt::entity entity() const noexcept { return entity_; }
+
+        protected:
+            entt::registry& registry_;
+            entt::entity entity_;
+        };
+
+        class RectBuilder : public EntityBuilder<RectBuilder> {
+        public:
+            using EntityBuilder::EntityBuilder;
+
+            RectBuilder& set_size(float width, float height);
+        };
+
+        class CircleBuilder : public EntityBuilder<CircleBuilder> {
+        public:
+            using EntityBuilder::EntityBuilder;
+
+            CircleBuilder& set_radius(float radius);
+        };
+
+        class TriangleBuilder : public EntityBuilder<TriangleBuilder> {
+        public:
+            using EntityBuilder::EntityBuilder;
+
+            TriangleBuilder& set_points(Vec2 p0, Vec2 p1, Vec2 p2);
+        };
+
+        Camera2D& camera() noexcept { return camera_; }
+        [[nodiscard]] const Camera2D& camera() const noexcept { return camera_; }
+
+        RectBuilder spawn_rect();
+        CircleBuilder spawn_circle();
+        TriangleBuilder spawn_triangle();
+
+        void render();
+
+    private:
+        entt::registry& registry_;
+        Camera2D camera_{};
+    };
+
+}
