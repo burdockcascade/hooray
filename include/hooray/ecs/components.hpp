@@ -40,6 +40,30 @@ namespace hooray {
         }};
     };
 
+    struct LineShape {
+        Vec2 start{0.0f, 0.0f};
+        Vec2 end{50.0f, 0.0f};
+        float thickness{2.0f};
+    };
+
+    struct EllipseShape {
+        float radius_x{30.0f};
+        float radius_y{20.0f};
+    };
+
+    struct RingShape {
+        float inner_radius{15.0f};
+        float outer_radius{30.0f};
+        float start_angle{0.0f};
+        float end_angle{360.0f};
+        int segments{64};
+    };
+
+    struct PolyShape {
+        int sides{6};
+        float radius{30.0f};
+    };
+
     struct OnUpdate {
         using Callback = std::function<void(Entity, float dt)>;
         Callback callback{};

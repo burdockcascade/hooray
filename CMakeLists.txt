@@ -17,13 +17,6 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(raylib)
 
 FetchContent_Declare(
-        sigslot
-        GIT_REPOSITORY  https://github.com/palacaze/sigslot
-        GIT_TAG         v1.2.3
-)
-FetchContent_MakeAvailable(sigslot)
-
-FetchContent_Declare(
         entt
         GIT_REPOSITORY  https://github.com/skypjack/entt
         GIT_TAG         v4.0.0
@@ -41,7 +34,7 @@ target_include_directories(hooray PUBLIC
         $<INSTALL_INTERFACE:include>
 )
 
-target_link_libraries(hooray PUBLIC raylib sigslot EnTT::EnTT)
+target_link_libraries(hooray PUBLIC raylib EnTT::EnTT)
 
 option(HOORAY_BUILD_EXAMPLES "Build hooray examples" ON)
 

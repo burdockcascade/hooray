@@ -84,12 +84,48 @@ namespace hooray {
             TriangleBuilder& set_points(Vec2 p0, Vec2 p1, Vec2 p2);
         };
 
+        class LineBuilder : public EntityBuilder<LineBuilder> {
+        public:
+            using EntityBuilder::EntityBuilder;
+
+            LineBuilder& set_points(Vec2 start, Vec2 end);
+            LineBuilder& set_thickness(float thickness);
+        };
+
+        class EllipseBuilder : public EntityBuilder<EllipseBuilder> {
+        public:
+            using EntityBuilder::EntityBuilder;
+
+            EllipseBuilder& set_radii(float radius_x, float radius_y);
+        };
+
+        class RingBuilder : public EntityBuilder<RingBuilder> {
+        public:
+            using EntityBuilder::EntityBuilder;
+
+            RingBuilder& set_radii(float inner_radius, float outer_radius);
+            RingBuilder& set_angles(float start_angle, float end_angle);
+            RingBuilder& set_segments(int segments);
+        };
+
+        class PolyBuilder : public EntityBuilder<PolyBuilder> {
+        public:
+            using EntityBuilder::EntityBuilder;
+
+            PolyBuilder& set_sides(int sides);
+            PolyBuilder& set_radius(float radius);
+        };
+
         Camera2D& camera() noexcept { return camera_; }
         [[nodiscard]] const Camera2D& camera() const noexcept { return camera_; }
 
         RectBuilder spawn_rect();
         CircleBuilder spawn_circle();
         TriangleBuilder spawn_triangle();
+        LineBuilder spawn_line();
+        EllipseBuilder spawn_ellipse();
+        RingBuilder spawn_ring();
+        PolyBuilder spawn_poly();
 
         void update(float dt) const;
 

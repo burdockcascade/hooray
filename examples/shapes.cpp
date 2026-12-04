@@ -38,5 +38,28 @@ int main() {
             }
         });
 
+    layer.spawn_line()
+        .set_points({0.0f, 0.0f}, {120.0f, 40.0f})
+        .set_thickness(4.0f)
+        .set_fill_color(hooray::colors::RED);
+
+    layer.spawn_ellipse()
+        .set_radii(60.0f, 30.0f)
+        .set_position(200.0f, 150.0f)
+        .set_rotation(25.0f)
+        .set_fill_color(hooray::colors::GOLD);
+
+    layer.spawn_ring()
+        .set_radii(20.0f, 45.0f)
+        .set_angles(0.0f, 270.0f)
+        .set_position(350.0f, 150.0f)
+        .set_fill_color(hooray::colors::PURPLE);
+
+    layer.spawn_poly()
+        .set_position(50.0f, 150.0f)
+        .set_sides(6)
+        .set_radius(40.0f)
+        .set_fill_color(hooray::colors::BURGUNDY);
+
     return app.run();
 }
