@@ -12,7 +12,7 @@ int main() {
     auto& layer = scene.create_layer2d();
     layer.camera().set_offset(400.0f, 300.0f);
 
-    layer.spawn_rect()
+    layer.make_rect()
         .set_position(10.0f, 10.0f)
         .set_size(200.0f, 150.0f)
         .set_fill_color(hooray::colors::RED)
@@ -21,12 +21,12 @@ int main() {
             transform.rotation += 45.0f * dt; // Rotate 45 degrees per second
         });
 
-    layer.spawn_circle()
+    layer.make_circle()
         .set_position(40.0f, 30.0f)
         .set_radius(75.0f)
         .set_fill_color(hooray::colors::GREEN);
 
-    layer.spawn_triangle()
+    layer.make_triangle()
         .set_position(60.0f, 40.0f)
         .set_points({0.0f, -50.0f}, {-50.0f, 50.0f}, {50.0f, 50.0f})
         .set_fill_color(hooray::colors::BLUE)
@@ -38,24 +38,24 @@ int main() {
             }
         });
 
-    layer.spawn_line()
+    layer.make_line()
         .set_points({0.0f, 0.0f}, {120.0f, 40.0f})
         .set_thickness(4.0f)
         .set_fill_color(hooray::colors::RED);
 
-    layer.spawn_ellipse()
+    layer.make_ellipse()
         .set_radii(60.0f, 30.0f)
         .set_position(200.0f, 150.0f)
         .set_rotation(25.0f)
         .set_fill_color(hooray::colors::GOLD);
 
-    layer.spawn_ring()
+    layer.make_ring()
         .set_radii(20.0f, 45.0f)
         .set_angles(0.0f, 270.0f)
         .set_position(350.0f, 150.0f)
         .set_fill_color(hooray::colors::PURPLE);
 
-    layer.spawn_poly()
+    layer.make_poly()
         .set_position(50.0f, 150.0f)
         .set_sides(6)
         .set_radius(40.0f)

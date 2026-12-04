@@ -105,7 +105,7 @@ namespace hooray {
         return *this;
     }
 
-    Layer2D::RectBuilder Layer2D::spawn_rect() {
+    Layer2D::RectBuilder Layer2D::make_rect() {
         const auto entity = registry_.create();
         registry_.emplace<Transform2D>(entity);
         registry_.emplace<FillColor>(entity, WHITE);
@@ -113,7 +113,7 @@ namespace hooray {
         return RectBuilder{registry_, entity};
     }
 
-    Layer2D::CircleBuilder Layer2D::spawn_circle() {
+    Layer2D::CircleBuilder Layer2D::make_circle() {
         const auto entity = registry_.create();
         registry_.emplace<Transform2D>(entity);
         registry_.emplace<FillColor>(entity, WHITE);
@@ -121,7 +121,7 @@ namespace hooray {
         return CircleBuilder{registry_, entity};
     }
 
-    Layer2D::TriangleBuilder Layer2D::spawn_triangle() {
+    Layer2D::TriangleBuilder Layer2D::make_triangle() {
         const auto entity = registry_.create();
         registry_.emplace<Transform2D>(entity);
         registry_.emplace<FillColor>(entity, WHITE);
@@ -129,7 +129,7 @@ namespace hooray {
         return TriangleBuilder{registry_, entity};
     }
 
-    Layer2D::LineBuilder Layer2D::spawn_line() {
+    Layer2D::LineBuilder Layer2D::make_line() {
         const auto entity = registry_.create();
         registry_.emplace<Transform2D>(entity);
         registry_.emplace<FillColor>(entity, WHITE);
@@ -137,7 +137,7 @@ namespace hooray {
         return LineBuilder{registry_, entity};
     }
 
-    Layer2D::EllipseBuilder Layer2D::spawn_ellipse() {
+    Layer2D::EllipseBuilder Layer2D::make_ellipse() {
         const auto entity = registry_.create();
         registry_.emplace<Transform2D>(entity);
         registry_.emplace<FillColor>(entity, WHITE);
@@ -145,7 +145,7 @@ namespace hooray {
         return EllipseBuilder{registry_, entity};
     }
 
-    Layer2D::RingBuilder Layer2D::spawn_ring() {
+    Layer2D::RingBuilder Layer2D::make_ring() {
         const auto entity = registry_.create();
         registry_.emplace<Transform2D>(entity);
         registry_.emplace<FillColor>(entity, WHITE);
@@ -153,7 +153,7 @@ namespace hooray {
         return RingBuilder{registry_, entity};
     }
 
-    Layer2D::PolyBuilder Layer2D::spawn_poly() {
+    Layer2D::PolyBuilder Layer2D::make_poly() {
         const auto entity = registry_.create();
         registry_.emplace<Transform2D>(entity);
         registry_.emplace<FillColor>(entity, WHITE);

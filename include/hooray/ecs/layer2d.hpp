@@ -119,13 +119,13 @@ namespace hooray {
         Camera2D& camera() noexcept { return camera_; }
         [[nodiscard]] const Camera2D& camera() const noexcept { return camera_; }
 
-        RectBuilder spawn_rect();
-        CircleBuilder spawn_circle();
-        TriangleBuilder spawn_triangle();
-        LineBuilder spawn_line();
-        EllipseBuilder spawn_ellipse();
-        RingBuilder spawn_ring();
-        PolyBuilder spawn_poly();
+        RectBuilder make_rect();
+        CircleBuilder make_circle();
+        TriangleBuilder make_triangle();
+        LineBuilder make_line();
+        EllipseBuilder make_ellipse();
+        RingBuilder make_ring();
+        PolyBuilder make_poly();
 
         void update(float dt) const;
 
