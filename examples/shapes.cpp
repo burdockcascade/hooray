@@ -15,7 +15,11 @@ int main() {
     layer.spawn_rect()
         .set_position(10.0f, 10.0f)
         .set_size(200.0f, 150.0f)
-        .set_fill_color(hooray::colors::RED);
+        .set_fill_color(hooray::colors::RED)
+        .on_update([](hooray::Entity entity, float dt) {
+            auto& transform = entity.get_component<hooray::Transform2D>();
+            transform.rotation += 45.0f * dt; // Rotate 45 degrees per second
+        });
 
     layer.spawn_circle()
         .set_position(40.0f, 30.0f)
@@ -25,7 +29,14 @@ int main() {
     layer.spawn_triangle()
         .set_position(60.0f, 40.0f)
         .set_points({0.0f, -50.0f}, {-50.0f, 50.0f}, {50.0f, 50.0f})
-        .set_fill_color(hooray::colors::BLUE);
+        .set_fill_color(hooray::colors::BLUE)
+        .on_update([](hooray::Entity entity, float dt) {
+            auto& transform = entity.get_component<hooray::Transform2D>();
+            transform.position.x += 100.0f * dt; // Move right at 100 units per second
+            if (transform.position.x > 800.0f) {
+                transform.position.x = -50.0f; // Wrap around to the left
+            }
+        });
 
     return app.run();
 }

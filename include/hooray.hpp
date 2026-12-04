@@ -5,4 +5,4 @@
 #include "hooray/core/color.hpp"
 #include "hooray/ecs/components.hpp"
 #include "hooray/ecs/layer2d.hpp"
-#include "hooray/ecs/scene.hpp"
+#include "hooray/core/scene.hpp"

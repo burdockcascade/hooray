@@ -31,9 +31,9 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(entt)
 
 add_library(hooray STATIC
-        src/app.cpp
-        src/scene.cpp
-        src/layer2d.cpp
+        src/core/app.cpp
+        src/core/scene.cpp
+        src/ecs/layer2d.cpp
 )
 
 target_include_directories(hooray PUBLIC

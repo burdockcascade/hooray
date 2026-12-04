@@ -1,6 +1,6 @@
 #pragma once
 
-#include "layer2d.hpp"
+#include "hooray/ecs/layer2d.hpp"
 #include <entt/entt.hpp>
 #include <memory>
 #include <string>
@@ -17,7 +17,10 @@ namespace hooray {
         [[nodiscard]] const entt::registry& registry() const noexcept { return registry_; }
 
         Layer2D& create_layer2d();
-        void render();
+
+        void update(float dt) const;
+
+        void render() const;
 
     private:
         std::string name_;

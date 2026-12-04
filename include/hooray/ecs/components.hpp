@@ -2,6 +2,9 @@
 
 #include "../core/color.hpp"
 #include <array>
+#include <functional>
+
+#include "entity.hpp"
 
 namespace hooray {
 
@@ -35,6 +38,11 @@ namespace hooray {
             {-50.0f, 50.0f},
             {50.0f, 50.0f}
         }};
+    };
+
+    struct OnUpdate {
+        using Callback = std::function<void(Entity, float dt)>;
+        Callback callback{};
     };
 
 }

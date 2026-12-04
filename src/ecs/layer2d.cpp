@@ -1,4 +1,4 @@
-#include "../include/hooray/ecs/layer2d.hpp"
+#include "../../include/hooray/ecs/layer2d.hpp"
 #include <raylib.h>
 #include <cmath>
 
@@ -73,7 +73,16 @@ namespace hooray {
         return TriangleBuilder{registry_, entity};
     }
 
-    void Layer2D::render() {
+    void Layer2D::update(const float dt) const {
+        auto view = registry_.view<OnUpdate>();
+        for (const auto [entity, on_update] : view.each()) {
+            if (on_update.callback) {
+                on_update.callback(Entity{registry_, entity}, dt);
+            }
+        }
+    }
+
+    void Layer2D::render() const {
         ::Camera2D rl_cam;
         rl_cam.offset = ::Vector2{camera_.offset().x, camera_.offset().y};
         rl_cam.target = ::Vector2{camera_.target().x, camera_.target().y};
@@ -87,7 +96,7 @@ namespace hooray {
         for (const auto [entity, tr, fill, rect] : rect_view.each()) {
             const float w = rect.width * tr.scale.x;
             const float h = rect.height * tr.scale.y;
-            ::Rectangle rl_rect{
+            const ::Rectangle rl_rect{
                 .x = tr.position.x,
                 .y = tr.position.y,
                 .width = w,

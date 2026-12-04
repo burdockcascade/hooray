@@ -1,7 +1,7 @@
 #pragma once
 
 #include "color.hpp"
-#include "../ecs/scene.hpp"
+#include "scene.hpp"
 #include <memory>
 #include <string>
 #include <vector>

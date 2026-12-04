@@ -1,10 +1,9 @@
-#include "../include/hooray/ecs/scene.hpp"
+#include "../../include/hooray/core/scene.hpp"
 #include <utility>
 
 namespace hooray {
 
-    Scene::Scene(std::string name)
-        : name_(std::move(name)) {}
+    Scene::Scene(std::string name) : name_(std::move(name)) {}
 
     Layer2D& Scene::create_layer2d() {
         auto layer = std::make_unique<Layer2D>(registry_);
@@ -13,7 +12,13 @@ namespace hooray {
         return ref;
     }
 
-    void Scene::render() {
+    void Scene::update(const float dt) const {
+        for (auto& layer : layers2d_) {
+            layer->update(dt);
+        }
+    }
+
+    void Scene::render() const {
         for (auto& layer : layers2d_) {
             layer->render();
         }

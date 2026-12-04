@@ -52,6 +52,10 @@ namespace hooray {
                 return set<FillColor>(color);
             }
 
+            Self& on_update(OnUpdate::Callback callback) {
+                return set<OnUpdate>(std::move(callback));
+            }
+
             [[nodiscard]] entt::entity entity() const noexcept { return entity_; }
 
         protected:
@@ -87,7 +91,9 @@ namespace hooray {
         CircleBuilder spawn_circle();
         TriangleBuilder spawn_triangle();
 
-        void render();
+        void update(float dt) const;
+
+        void render() const;
 
     private:
         entt::registry& registry_;

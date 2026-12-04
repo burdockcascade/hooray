@@ -50,6 +50,12 @@ namespace hooray {
         };
 
         while (!WindowShouldClose()) {
+
+            const float dt = GetFrameTime();
+            if (active_scene_ != nullptr) {
+                active_scene_->update(dt);
+            }
+
             BeginDrawing();
             ClearBackground(ray_bg);
 
@@ -64,4 +70,4 @@ namespace hooray {
         return 0;
     }
 
-} // namespace hooray
+}
