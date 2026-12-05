@@ -5,12 +5,16 @@
 #include "components.hpp"
 #include <entt/entt.hpp>
 #include <utility>
+#include "../core/assets.hpp"
 
 namespace hooray {
 
     class Layer2D {
     public:
-        explicit Layer2D(entt::registry& registry);
+        explicit Layer2D(entt::registry& registry, const AssetManager* assets = nullptr);
+
+        void set_asset_manager(const AssetManager* assets) noexcept { assets_ = assets; }
+        [[nodiscard]] const AssetManager* asset_manager() const noexcept { return assets_; }
 
         template <typename Self>
         class EntityBuilder {
@@ -132,6 +136,7 @@ namespace hooray {
         void render() const;
 
     private:
+        const AssetManager* assets_{nullptr};
         entt::registry& registry_;
         Camera2D camera_{};
     };

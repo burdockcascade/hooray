@@ -6,6 +6,8 @@
 #include <string>
 #include <vector>
 
+#include "assets.hpp"
+
 namespace hooray {
 
     class App {
@@ -23,6 +25,10 @@ namespace hooray {
 
         Scene& create_scene(const std::string& name);
 
+        AssetManager& get_asset_manager() {
+            return asset_manager_;
+        }
+
         int run();
 
     private:
@@ -33,6 +39,7 @@ namespace hooray {
         Color bg_color_{colors::WHITE};
         std::vector<std::unique_ptr<Scene>> scenes_;
         Scene* active_scene_ = nullptr;
+        AssetManager asset_manager_;
     };
 
 }

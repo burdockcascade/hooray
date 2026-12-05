@@ -3,10 +3,11 @@
 
 namespace hooray {
 
-    Scene::Scene(std::string name) : name_(std::move(name)) {}
+    Scene::Scene(std::string name, const AssetManager* assets)
+        : name_(std::move(name)), assets_(assets) {}
 
     Layer2D& Scene::create_layer2d() {
-        auto layer = std::make_unique<Layer2D>(registry_);
+        auto layer = std::make_unique<Layer2D>(registry_, assets_);
         Layer2D& ref = *layer;
         layers2d_.push_back(std::move(layer));
         return ref;

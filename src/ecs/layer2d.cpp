@@ -31,8 +31,7 @@ namespace hooray {
         }
     }
 
-    Layer2D::Layer2D(entt::registry& registry)
-        : registry_(registry) {}
+    Layer2D::Layer2D(entt::registry& registry, const AssetManager* assets) : registry_(registry), assets_(assets) {}
 
     Layer2D::RectBuilder& Layer2D::RectBuilder::set_size(float width, float height) {
         auto& rect = registry_.get<RectShape>(entity_);

@@ -29,7 +29,7 @@ namespace hooray {
     }
 
     Scene& App::create_scene(const std::string& name) {
-        auto scene = std::make_unique<Scene>(name);
+        auto scene = std::make_unique<Scene>(name, &asset_manager_);
         Scene& ref = *scene;
         scenes_.push_back(std::move(scene));
         if (active_scene_ == nullptr) {
@@ -41,6 +41,8 @@ namespace hooray {
     int App::run() {
         InitWindow(width_, height_, title_.c_str());
         SetTargetFPS(target_fps_);
+
+        asset_manager_.load_all();
 
         const ::Color ray_bg{
             .r = bg_color_.r,
@@ -65,6 +67,8 @@ namespace hooray {
 
             EndDrawing();
         }
+
+        asset_manager_.unload_all();
 
         CloseWindow();
         return 0;
