@@ -120,6 +120,16 @@ namespace hooray {
             PolyBuilder& set_radius(float radius);
         };
 
+        class SpriteBuilder : public EntityBuilder<SpriteBuilder> {
+        public:
+            using EntityBuilder::EntityBuilder;
+
+            SpriteBuilder& set_texture(const std::string &texture_id);
+            SpriteBuilder& set_region(TextureRegion region);
+            SpriteBuilder& clear_region();
+            SpriteBuilder& set_origin(Vec2 origin);
+        };
+
         Camera2D& camera() noexcept { return camera_; }
         [[nodiscard]] const Camera2D& camera() const noexcept { return camera_; }
 
@@ -131,9 +141,12 @@ namespace hooray {
         RingBuilder make_ring();
         PolyBuilder make_poly();
 
+        SpriteBuilder make_sprite();
+        SpriteBuilder make_sprite(const std::string &texture_id);
+
         void update(float dt) const;
 
-        void render() const;
+        void render();
 
     private:
         const AssetManager* assets_{nullptr};

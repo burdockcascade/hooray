@@ -1,8 +1,10 @@
 #pragma once
 
+#include "../core/assets.hpp"
 #include "../core/color.hpp"
 #include <array>
 #include <functional>
+#include <string>
 
 #include "entity.hpp"
 
@@ -62,6 +64,14 @@ namespace hooray {
     struct PolyShape {
         int sides{6};
         float radius{30.0f};
+    };
+
+    struct Sprite {
+        std::string texture_id;
+        mutable const Texture *texture{nullptr};
+        TextureRegion region{};
+        bool use_region{false};
+        Vec2 origin{0.0f, 0.0f};
     };
 
     struct OnUpdate {

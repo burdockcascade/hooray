@@ -25,6 +25,7 @@ FetchContent_MakeAvailable(entt)
 
 add_library(hooray STATIC
         src/core/app.cpp
+        src/core/assets.cpp
         src/core/scene.cpp
         src/ecs/layer2d.cpp
 )

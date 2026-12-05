@@ -169,7 +169,44 @@ namespace hooray {
         }
     }
 
-    void Layer2D::render() const {
+    Layer2D::SpriteBuilder& Layer2D::SpriteBuilder::set_texture(const std::string &texture_id) {
+        auto& sprite = registry_.get<Sprite>(entity_);
+        sprite.texture_id = texture_id;
+        return *this;
+    }
+
+    Layer2D::SpriteBuilder& Layer2D::SpriteBuilder::set_region(TextureRegion region) {
+        auto& sprite = registry_.get<Sprite>(entity_);
+        sprite.region = region;
+        sprite.use_region = true;
+        return *this;
+    }
+
+    Layer2D::SpriteBuilder& Layer2D::SpriteBuilder::clear_region() {
+        auto& sprite = registry_.get<Sprite>(entity_);
+        sprite.use_region = false;
+        return *this;
+    }
+
+    Layer2D::SpriteBuilder& Layer2D::SpriteBuilder::set_origin(Vec2 origin) {
+        auto& sprite = registry_.get<Sprite>(entity_);
+        sprite.origin = origin;
+        return *this;
+    }
+
+    Layer2D::SpriteBuilder Layer2D::make_sprite() {
+        return make_sprite(std::string{});
+    }
+
+    Layer2D::SpriteBuilder Layer2D::make_sprite(const std::string &texture_id) {
+        const auto entity = registry_.create();
+        registry_.emplace<Transform2D>(entity);
+        registry_.emplace<FillColor>(entity, WHITE);
+        registry_.emplace<Sprite>(entity, Sprite{.texture_id = texture_id});
+        return SpriteBuilder{registry_, entity};
+    }
+
+    void Layer2D::render() {
         ::Camera2D rl_cam;
         rl_cam.offset = ::Vector2{camera_.offset().x, camera_.offset().y};
         rl_cam.target = ::Vector2{camera_.target().x, camera_.target().y};
@@ -177,6 +214,51 @@ namespace hooray {
         rl_cam.zoom = camera_.zoom();
 
         BeginMode2D(rl_cam);
+
+        // Sprites
+        auto sprite_view = registry_.view<const Transform2D, const FillColor, const Sprite>();
+        for (const auto [entity, tr, fill, sprite] : sprite_view.each()) {
+
+            const Texture* tex = sprite.texture;
+            if (!tex && !sprite.texture_id.empty() && assets_ != nullptr) {
+                tex = assets_->get_texture(sprite.texture_id);
+                sprite.texture = tex; // cache resolved pointer for subsequent frames
+            }
+
+            if (!tex || !tex->is_valid()) {
+                continue;
+            }
+
+            const auto& handle = tex->handle();
+            ::Texture2D rl_tex{
+                .id = handle.id,
+                .width = handle.width,
+                .height = handle.height,
+                .mipmaps = handle.mipmaps,
+                .format = handle.format
+            };
+
+            const ::Rectangle src = sprite.use_region
+                ? ::Rectangle{sprite.region.x, sprite.region.y, sprite.region.width, sprite.region.height}
+            : ::Rectangle{0.0f, 0.0f, static_cast<float>(handle.width), static_cast<float>(handle.height)};
+
+            const float w = std::abs(src.width) * tr.scale.x;
+            const float h = std::abs(src.height) * tr.scale.y;
+
+            const ::Rectangle dst{
+                .x = tr.position.x,
+                .y = tr.position.y,
+                .width = w,
+                .height = h
+            };
+
+            const ::Vector2 rl_origin{
+                sprite.origin.x * tr.scale.x,
+                sprite.origin.y * tr.scale.y
+            };
+
+            DrawTexturePro(rl_tex, src, dst, rl_origin, tr.rotation, to_raylib(fill.color));
+        }
 
         // Rectangles
         auto rect_view = registry_.view<const Transform2D, const FillColor, const RectShape>();
