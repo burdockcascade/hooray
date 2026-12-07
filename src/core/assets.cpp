@@ -2,12 +2,11 @@
 #include "hooray/core/assets.hpp"
 
 namespace hooray {
-
-    static ::Sound to_raylib_sound(const SoundHandle& h) noexcept {
+    static ::Sound to_raylib_sound(const SoundHandle &h) noexcept {
         return ::Sound{
             .stream = {
-                .buffer = static_cast<rAudioBuffer*>(h.stream.buffer),
-                .processor = static_cast<rAudioProcessor*>(h.stream.processor),
+                .buffer = static_cast<rAudioBuffer *>(h.stream.buffer),
+                .processor = static_cast<rAudioProcessor *>(h.stream.processor),
                 .sampleRate = h.stream.sample_rate,
                 .sampleSize = h.stream.sample_size,
                 .channels = h.stream.channels
@@ -16,11 +15,11 @@ namespace hooray {
         };
     }
 
-    static ::Music to_raylib_music(const MusicHandle& h) noexcept {
+    static ::Music to_raylib_music(const MusicHandle &h) noexcept {
         return ::Music{
             .stream = {
-                .buffer = static_cast<rAudioBuffer*>(h.stream.buffer),
-                .processor = static_cast<rAudioProcessor*>(h.stream.processor),
+                .buffer = static_cast<rAudioBuffer *>(h.stream.buffer),
+                .processor = static_cast<rAudioProcessor *>(h.stream.processor),
                 .sampleRate = h.stream.sample_rate,
                 .sampleSize = h.stream.sample_size,
                 .channels = h.stream.channels
@@ -32,7 +31,7 @@ namespace hooray {
         };
     }
 
-    static ::Texture2D to_raylib_texture(const TextureHandle& handle) {
+    static ::Texture2D to_raylib_texture(const TextureHandle &handle) {
         return ::Texture2D{
             .id = handle.id,
             .width = handle.width,
@@ -42,7 +41,7 @@ namespace hooray {
         };
     }
 
-    static ::Font to_raylib_font(const FontHandle& h) noexcept {
+    static ::Font to_raylib_font(const FontHandle &h) noexcept {
         return ::Font{
             .baseSize = h.base_size,
             .glyphCount = h.glyph_count,
@@ -54,12 +53,12 @@ namespace hooray {
                 .mipmaps = h.texture.mipmaps,
                 .format = h.texture.format
             },
-            .recs = static_cast<::Rectangle*>(h.recs),
-            .glyphs = static_cast<::GlyphInfo*>(h.glyphs)
+            .recs = static_cast<::Rectangle *>(h.recs),
+            .glyphs = static_cast<::GlyphInfo *>(h.glyphs)
         };
     }
 
-    Sound::Sound(const std::string& path) noexcept {
+    Sound::Sound(const std::string &path) noexcept {
         if (!::IsAudioDeviceReady()) return;
         const ::Sound raw = ::LoadSound(path.c_str());
         handle_ = {
@@ -93,7 +92,7 @@ namespace hooray {
         }
     }
 
-    auto Sound::operator=(Sound&& other) noexcept -> Sound& {
+    auto Sound::operator=(Sound &&other) noexcept -> Sound & {
         if (this != &other) {
             if (is_valid()) {
                 ::UnloadSound(to_raylib_sound(handle_));
@@ -103,7 +102,7 @@ namespace hooray {
         return *this;
     }
 
-    Music::Music(const std::string& path) noexcept {
+    Music::Music(const std::string &path) noexcept {
         if (!::IsAudioDeviceReady()) return;
         const ::Music raw = ::LoadMusicStream(path.c_str());
         handle_ = {
@@ -158,7 +157,7 @@ namespace hooray {
         }
     }
 
-    auto Music::operator=(Music&& other) noexcept -> Music& {
+    auto Music::operator=(Music &&other) noexcept -> Music & {
         if (this != &other) {
             if (is_valid()) {
                 ::UnloadMusicStream(to_raylib_music(handle_));
@@ -168,7 +167,7 @@ namespace hooray {
         return *this;
     }
 
-    Font::Font(const std::string& path, const int base_size) noexcept {
+    Font::Font(const std::string &path, const int base_size) noexcept {
         if (!::IsWindowReady()) return;
         const ::Font raw = ::LoadFontEx(path.c_str(), base_size, nullptr, 0);
         handle_ = {
@@ -194,7 +193,7 @@ namespace hooray {
         }
     }
 
-    auto Font::operator=(Font&& other) noexcept -> Font& {
+    auto Font::operator=(Font &&other) noexcept -> Font & {
         if (this != &other) {
             if (is_valid()) {
                 ::UnloadFont(to_raylib_font(handle_));
@@ -204,7 +203,7 @@ namespace hooray {
         return *this;
     }
 
-    Texture::Texture(const std::string& path) noexcept {
+    Texture::Texture(const std::string &path) noexcept {
         if (!::IsWindowReady()) return;
         const ::Texture2D raw = ::LoadTexture(path.c_str());
         handle_ = {
@@ -223,7 +222,7 @@ namespace hooray {
         }
     }
 
-    auto Texture::operator=(Texture&& other) noexcept -> Texture& {
+    auto Texture::operator=(Texture &&other) noexcept -> Texture & {
         if (this != &other) {
             if (is_valid()) {
                 ::UnloadTexture(to_raylib_texture(handle_));
@@ -235,7 +234,7 @@ namespace hooray {
 
     static Spritesheet load_spritesheet_asset(SpritesheetAsset item) {
         Texture tex(item.path);
-        const auto& handle = tex.handle();
+        const auto &handle = tex.handle();
 
         std::vector<TextureRegion> regions = std::move(item.regions);
 
@@ -268,31 +267,30 @@ namespace hooray {
     }
 
     void AssetManager::load_all() {
-        for (auto& item : queued_textures_) {
+        for (auto &item: queued_textures_) {
             textures_.insert_or_assign(std::move(item.id), Texture(item.path));
         }
         queued_textures_.clear();
 
-        for (auto& item : queued_fonts_) {
+        for (auto &item: queued_fonts_) {
             fonts_.insert_or_assign(std::move(item.id), Font(item.path, item.base_size));
         }
         queued_fonts_.clear();
 
-        for (auto& item : queued_sounds_) {
+        for (auto &item: queued_sounds_) {
             sounds_.insert_or_assign(std::move(item.id), Sound(item.path));
         }
         queued_sounds_.clear();
 
-        for (auto& item : queued_musics_) {
+        for (auto &item: queued_musics_) {
             musics_.insert_or_assign(std::move(item.id), Music(item.path));
         }
         queued_musics_.clear();
 
-        for (auto& item : queued_spritesheets_) {
+        for (auto &item: queued_spritesheets_) {
             std::string id = std::move(item.id);
             spritesheets_.insert_or_assign(std::move(id), load_spritesheet_asset(std::move(item)));
         }
         queued_spritesheets_.clear();
     }
-
 }

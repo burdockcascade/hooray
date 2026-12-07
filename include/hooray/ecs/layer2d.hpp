@@ -133,16 +133,16 @@ namespace hooray {
         Camera2D& camera() noexcept { return camera_; }
         [[nodiscard]] const Camera2D& camera() const noexcept { return camera_; }
 
-        RectBuilder make_rect();
-        CircleBuilder make_circle();
-        TriangleBuilder make_triangle();
-        LineBuilder make_line();
-        EllipseBuilder make_ellipse();
-        RingBuilder make_ring();
-        PolyBuilder make_poly();
+        RectBuilder make_rect() const;
+        CircleBuilder make_circle() const;
+        TriangleBuilder make_triangle() const;
+        LineBuilder make_line() const;
+        EllipseBuilder make_ellipse() const;
+        RingBuilder make_ring() const;
+        PolyBuilder make_poly() const;
 
         SpriteBuilder make_sprite();
-        SpriteBuilder make_sprite(const std::string &texture_id);
+        SpriteBuilder make_sprite(const std::string &texture_id) const;
 
         void update(float dt) const;
 

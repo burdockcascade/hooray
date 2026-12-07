@@ -3,34 +3,38 @@
 #include <utility>
 
 namespace hooray {
-
     App::App() = default;
+
     App::~App() = default;
 
-    App& App::set_title(const std::string& title) {
+    App &App::set_title(const std::string &title) {
         title_ = title;
         return *this;
     }
 
-    App& App::set_window_size(const int width, const int height) {
+    App &App::set_window_size(const int width, const int height) {
         width_ = width;
         height_ = height;
         return *this;
     }
 
-    App& App::set_fps_target(const int fps) {
+    App &App::set_fps_target(const int fps) {
         target_fps_ = fps;
         return *this;
     }
 
-    App& App::set_background_color(const Color color) {
+    App &App::set_background_color(const Color color) {
         bg_color_ = color;
         return *this;
     }
 
-    Scene& App::create_scene(const std::string& name) {
+    Scene &App::create_scene() {
+        return create_scene("scene" + std::to_string(scenes_.size()));
+    }
+
+    Scene &App::create_scene(const std::string &name) {
         auto scene = std::make_unique<Scene>(name, &asset_manager_);
-        Scene& ref = *scene;
+        Scene &ref = *scene;
         scenes_.push_back(std::move(scene));
         if (active_scene_ == nullptr) {
             active_scene_ = &ref;
@@ -52,7 +56,6 @@ namespace hooray {
         };
 
         while (!WindowShouldClose()) {
-
             const float dt = GetFrameTime();
             if (active_scene_ != nullptr) {
                 active_scene_->update(dt);
@@ -73,5 +76,4 @@ namespace hooray {
         CloseWindow();
         return 0;
     }
-
 }

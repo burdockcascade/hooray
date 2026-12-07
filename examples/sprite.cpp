@@ -9,7 +9,7 @@ int main() {
 
     app.get_asset_manager().add_texture("sample_img1", R"(..\..\examples\assets\sample1.png)");
 
-    auto &scene = app.create_scene("main");
+    auto &scene = app.create_scene();
     auto &layer = scene.create_layer2d();
 
     layer.make_sprite("sample_img1")

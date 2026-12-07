@@ -3,13 +3,12 @@
 #include <cmath>
 
 namespace hooray {
-
     namespace {
         constexpr ::Color to_raylib(Color c) noexcept {
             return ::Color{c.r, c.g, c.b, c.a};
         }
 
-        Vec2 apply_transform(Vec2 local, const Transform2D& tr) noexcept {
+        Vec2 apply_transform(Vec2 local, const Transform2D &tr) noexcept {
             const float rad = tr.rotation * (DEG2RAD);
             const float cos_r = std::cos(rad);
             const float sin_r = std::sin(rad);
@@ -26,85 +25,86 @@ namespace hooray {
             };
         }
 
-        constexpr float average_scale(const Transform2D& tr) noexcept {
+        constexpr float average_scale(const Transform2D &tr) noexcept {
             return 0.5f * (tr.scale.x + tr.scale.y);
         }
     }
 
-    Layer2D::Layer2D(entt::registry& registry, const AssetManager* assets) : registry_(registry), assets_(assets) {}
+    Layer2D::Layer2D(entt::registry &registry, const AssetManager *assets) : registry_(registry), assets_(assets) {
+    }
 
-    Layer2D::RectBuilder& Layer2D::RectBuilder::set_size(float width, float height) {
-        auto& rect = registry_.get<RectShape>(entity_);
+    Layer2D::RectBuilder &Layer2D::RectBuilder::set_size(float width, float height) {
+        auto &rect = registry_.get<RectShape>(entity_);
         rect.width = width;
         rect.height = height;
         return *this;
     }
 
-    Layer2D::CircleBuilder& Layer2D::CircleBuilder::set_radius(float radius) {
-        auto& circle = registry_.get<CircleShape>(entity_);
+    Layer2D::CircleBuilder &Layer2D::CircleBuilder::set_radius(float radius) {
+        auto &circle = registry_.get<CircleShape>(entity_);
         circle.radius = radius;
         return *this;
     }
 
-    Layer2D::TriangleBuilder& Layer2D::TriangleBuilder::set_points(Vec2 p0, Vec2 p1, Vec2 p2) {
-        auto& tri = registry_.get<TriangleShape>(entity_);
+    Layer2D::TriangleBuilder &Layer2D::TriangleBuilder::set_points(Vec2 p0, Vec2 p1, Vec2 p2) {
+        auto &tri = registry_.get<TriangleShape>(entity_);
         tri.points = {p0, p1, p2};
         return *this;
     }
 
-    Layer2D::LineBuilder& Layer2D::LineBuilder::set_points(Vec2 start, Vec2 end) {
-        auto& line = registry_.get<LineShape>(entity_);
+    Layer2D::LineBuilder &Layer2D::LineBuilder::set_points(Vec2 start, Vec2 end) {
+        auto &line = registry_.get<LineShape>(entity_);
         line.start = start;
         line.end = end;
         return *this;
     }
 
-    Layer2D::LineBuilder& Layer2D::LineBuilder::set_thickness(float thickness) {
-        auto& line = registry_.get<LineShape>(entity_);
+    Layer2D::LineBuilder &Layer2D::LineBuilder::set_thickness(float thickness) {
+        auto &line = registry_.get<LineShape>(entity_);
         line.thickness = thickness;
         return *this;
     }
 
-    Layer2D::EllipseBuilder& Layer2D::EllipseBuilder::set_radii(float radius_x, float radius_y) {
-        auto& ellipse = registry_.get<EllipseShape>(entity_);
+    Layer2D::EllipseBuilder &Layer2D::EllipseBuilder::set_radii(float radius_x, float radius_y) {
+        auto &ellipse = registry_.get<EllipseShape>(entity_);
         ellipse.radius_x = radius_x;
         ellipse.radius_y = radius_y;
         return *this;
     }
 
-    Layer2D::RingBuilder& Layer2D::RingBuilder::set_radii(float inner_radius, float outer_radius) {
-        auto& ring = registry_.get<RingShape>(entity_);
+    Layer2D::RingBuilder &Layer2D::RingBuilder::set_radii(float inner_radius, float outer_radius) {
+        auto &ring = registry_.get<RingShape>(entity_);
         ring.inner_radius = inner_radius;
         ring.outer_radius = outer_radius;
         return *this;
     }
 
-    Layer2D::RingBuilder& Layer2D::RingBuilder::set_angles(float start_angle, float end_angle) {
-        auto& ring = registry_.get<RingShape>(entity_);
+    Layer2D::RingBuilder &Layer2D::RingBuilder::set_angles(float start_angle, float end_angle) {
+        auto &ring = registry_.get<RingShape>(entity_);
         ring.start_angle = start_angle;
         ring.end_angle = end_angle;
         return *this;
     }
 
-    Layer2D::RingBuilder& Layer2D::RingBuilder::set_segments(int segments) {
-        auto& ring = registry_.get<RingShape>(entity_);
+    Layer2D::RingBuilder &Layer2D::RingBuilder::set_segments(const int segments) {
+        auto &ring = registry_.get<RingShape>(entity_);
         ring.segments = segments;
         return *this;
     }
 
-    Layer2D::PolyBuilder& Layer2D::PolyBuilder::set_sides(int sides) {
-        auto& poly = registry_.get<PolyShape>(entity_);
+    Layer2D::PolyBuilder &Layer2D::PolyBuilder::set_sides(const int sides) {
+        auto &poly = registry_.get<PolyShape>(entity_);
         poly.sides = sides;
         return *this;
     }
 
-    Layer2D::PolyBuilder& Layer2D::PolyBuilder::set_radius(float radius) {
-        auto& poly = registry_.get<PolyShape>(entity_);
+    Layer2D::PolyBuilder &Layer2D::PolyBuilder::set_radius(const float radius) {
+        auto &poly = registry_.get<PolyShape>(entity_);
         poly.radius = radius;
         return *this;
     }
 
-    Layer2D::RectBuilder Layer2D::make_rect() {
+    Layer2D::RectBuilder Layer2D::make_rect() const {
         const auto entity = registry_.create();
         registry_.emplace<Transform2D>(entity);
         registry_.emplace<FillColor>(entity, WHITE);
@@ -112,7 +112,7 @@ namespace hooray {
         return RectBuilder{registry_, entity};
     }
 
-    Layer2D::CircleBuilder Layer2D::make_circle() {
+    Layer2D::CircleBuilder Layer2D::make_circle() const {
         const auto entity = registry_.create();
         registry_.emplace<Transform2D>(entity);
         registry_.emplace<FillColor>(entity, WHITE);
@@ -120,7 +120,7 @@ namespace hooray {
         return CircleBuilder{registry_, entity};
     }
 
-    Layer2D::TriangleBuilder Layer2D::make_triangle() {
+    Layer2D::TriangleBuilder Layer2D::make_triangle() const {
         const auto entity = registry_.create();
         registry_.emplace<Transform2D>(entity);
         registry_.emplace<FillColor>(entity, WHITE);
@@ -128,7 +128,7 @@ namespace hooray {
         return TriangleBuilder{registry_, entity};
     }
 
-    Layer2D::LineBuilder Layer2D::make_line() {
+    Layer2D::LineBuilder Layer2D::make_line() const {
         const auto entity = registry_.create();
         registry_.emplace<Transform2D>(entity);
         registry_.emplace<FillColor>(entity, WHITE);
@@ -136,7 +136,7 @@ namespace hooray {
         return LineBuilder{registry_, entity};
     }
 
-    Layer2D::EllipseBuilder Layer2D::make_ellipse() {
+    Layer2D::EllipseBuilder Layer2D::make_ellipse() const {
         const auto entity = registry_.create();
         registry_.emplace<Transform2D>(entity);
         registry_.emplace<FillColor>(entity, WHITE);
@@ -144,7 +144,7 @@ namespace hooray {
         return EllipseBuilder{registry_, entity};
     }
 
-    Layer2D::RingBuilder Layer2D::make_ring() {
+    Layer2D::RingBuilder Layer2D::make_ring() const {
         const auto entity = registry_.create();
         registry_.emplace<Transform2D>(entity);
         registry_.emplace<FillColor>(entity, WHITE);
@@ -152,7 +152,7 @@ namespace hooray {
         return RingBuilder{registry_, entity};
     }
 
-    Layer2D::PolyBuilder Layer2D::make_poly() {
+    Layer2D::PolyBuilder Layer2D::make_poly() const {
         const auto entity = registry_.create();
         registry_.emplace<Transform2D>(entity);
         registry_.emplace<FillColor>(entity, WHITE);
@@ -162,34 +162,34 @@ namespace hooray {
 
     void Layer2D::update(const float dt) const {
         auto view = registry_.view<OnUpdate>();
-        for (const auto [entity, on_update] : view.each()) {
+        for (const auto [entity, on_update]: view.each()) {
             if (on_update.callback) {
                 on_update.callback(Entity{registry_, entity}, dt);
             }
         }
     }
 
-    Layer2D::SpriteBuilder& Layer2D::SpriteBuilder::set_texture(const std::string &texture_id) {
-        auto& sprite = registry_.get<Sprite>(entity_);
+    Layer2D::SpriteBuilder &Layer2D::SpriteBuilder::set_texture(const std::string &texture_id) {
+        auto &sprite = registry_.get<Sprite>(entity_);
         sprite.texture_id = texture_id;
         return *this;
     }
 
-    Layer2D::SpriteBuilder& Layer2D::SpriteBuilder::set_region(TextureRegion region) {
-        auto& sprite = registry_.get<Sprite>(entity_);
+    Layer2D::SpriteBuilder &Layer2D::SpriteBuilder::set_region(TextureRegion region) {
+        auto &sprite = registry_.get<Sprite>(entity_);
         sprite.region = region;
         sprite.use_region = true;
         return *this;
     }
 
-    Layer2D::SpriteBuilder& Layer2D::SpriteBuilder::clear_region() {
-        auto& sprite = registry_.get<Sprite>(entity_);
+    Layer2D::SpriteBuilder &Layer2D::SpriteBuilder::clear_region() {
+        auto &sprite = registry_.get<Sprite>(entity_);
         sprite.use_region = false;
         return *this;
     }
 
-    Layer2D::SpriteBuilder& Layer2D::SpriteBuilder::set_origin(Vec2 origin) {
-        auto& sprite = registry_.get<Sprite>(entity_);
+    Layer2D::SpriteBuilder &Layer2D::SpriteBuilder::set_origin(Vec2 origin) {
+        auto &sprite = registry_.get<Sprite>(entity_);
         sprite.origin = origin;
         return *this;
     }
@@ -198,7 +198,7 @@ namespace hooray {
         return make_sprite(std::string{});
     }
 
-    Layer2D::SpriteBuilder Layer2D::make_sprite(const std::string &texture_id) {
+    Layer2D::SpriteBuilder Layer2D::make_sprite(const std::string &texture_id) const {
         const auto entity = registry_.create();
         registry_.emplace<Transform2D>(entity);
         registry_.emplace<FillColor>(entity, WHITE);
@@ -217,9 +217,8 @@ namespace hooray {
 
         // Sprites
         auto sprite_view = registry_.view<const Transform2D, const FillColor, const Sprite>();
-        for (const auto [entity, tr, fill, sprite] : sprite_view.each()) {
-
-            const Texture* tex = sprite.texture;
+        for (const auto [entity, tr, fill, sprite]: sprite_view.each()) {
+            const Texture *tex = sprite.texture;
             if (!tex && !sprite.texture_id.empty() && assets_ != nullptr) {
                 tex = assets_->get_texture(sprite.texture_id);
                 sprite.texture = tex; // cache resolved pointer for subsequent frames
@@ -229,7 +228,7 @@ namespace hooray {
                 continue;
             }
 
-            const auto& handle = tex->handle();
+            const auto &handle = tex->handle();
             ::Texture2D rl_tex{
                 .id = handle.id,
                 .width = handle.width,
@@ -239,8 +238,13 @@ namespace hooray {
             };
 
             const ::Rectangle src = sprite.use_region
-                ? ::Rectangle{sprite.region.x, sprite.region.y, sprite.region.width, sprite.region.height}
-            : ::Rectangle{0.0f, 0.0f, static_cast<float>(handle.width), static_cast<float>(handle.height)};
+                                        ? ::Rectangle{
+                                            sprite.region.x, sprite.region.y, sprite.region.width, sprite.region.height
+                                        }
+                                        : ::Rectangle{
+                                            0.0f, 0.0f, static_cast<float>(handle.width),
+                                            static_cast<float>(handle.height)
+                                        };
 
             const float w = std::abs(src.width) * tr.scale.x;
             const float h = std::abs(src.height) * tr.scale.y;
@@ -262,7 +266,7 @@ namespace hooray {
 
         // Rectangles
         auto rect_view = registry_.view<const Transform2D, const FillColor, const RectShape>();
-        for (const auto [entity, tr, fill, rect] : rect_view.each()) {
+        for (const auto [entity, tr, fill, rect]: rect_view.each()) {
             const float w = rect.width * tr.scale.x;
             const float h = rect.height * tr.scale.y;
             const ::Rectangle rl_rect{
@@ -276,7 +280,7 @@ namespace hooray {
 
         // Circles
         auto circle_view = registry_.view<const Transform2D, const FillColor, const CircleShape>();
-        for (const auto [entity, tr, fill, circle] : circle_view.each()) {
+        for (const auto [entity, tr, fill, circle]: circle_view.each()) {
             DrawCircleV(
                 ::Vector2{tr.position.x, tr.position.y},
                 circle.radius * average_scale(tr),
@@ -286,7 +290,7 @@ namespace hooray {
 
         // Triangles (raylib DrawTriangle expects counter-clockwise winding in 2D space)
         auto tri_view = registry_.view<const Transform2D, const FillColor, const TriangleShape>();
-        for (const auto [entity, tr, fill, tri] : tri_view.each()) {
+        for (const auto [entity, tr, fill, tri]: tri_view.each()) {
             const Vec2 a = apply_transform(tri.points[0], tr);
             const Vec2 b = apply_transform(tri.points[1], tr);
             const Vec2 c = apply_transform(tri.points[2], tr);
@@ -311,7 +315,7 @@ namespace hooray {
 
         // Lines
         auto line_view = registry_.view<const Transform2D, const FillColor, const LineShape>();
-        for (const auto [entity, tr, fill, line] : line_view.each()) {
+        for (const auto [entity, tr, fill, line]: line_view.each()) {
             const Vec2 start = apply_transform(line.start, tr);
             const Vec2 end = apply_transform(line.end, tr);
             DrawLineEx(
@@ -324,7 +328,7 @@ namespace hooray {
 
         // Ellipses (raylib DrawEllipse is axis-aligned; if rotated, draw a rotated polygon approximation)
         auto ellipse_view = registry_.view<const Transform2D, const FillColor, const EllipseShape>();
-        for (const auto [entity, tr, fill, ellipse] : ellipse_view.each()) {
+        for (const auto [entity, tr, fill, ellipse]: ellipse_view.each()) {
             const float rx = ellipse.radius_x * tr.scale.x;
             const float ry = ellipse.radius_y * tr.scale.y;
             const ::Color rl_color = to_raylib(fill.color);
@@ -369,7 +373,7 @@ namespace hooray {
 
         // Rings / Arcs
         auto ring_view = registry_.view<const Transform2D, const FillColor, const RingShape>();
-        for (const auto [entity, tr, fill, ring] : ring_view.each()) {
+        for (const auto [entity, tr, fill, ring]: ring_view.each()) {
             const float scale = average_scale(tr);
             float a0 = ring.start_angle + tr.rotation;
             float a1 = ring.end_angle + tr.rotation;
@@ -392,7 +396,7 @@ namespace hooray {
 
         // Regular Polygons
         auto poly_view = registry_.view<const Transform2D, const FillColor, const PolyShape>();
-        for (const auto [entity, tr, fill, poly] : poly_view.each()) {
+        for (const auto [entity, tr, fill, poly]: poly_view.each()) {
             DrawPoly(
                 ::Vector2{tr.position.x, tr.position.y},
                 poly.sides,
@@ -404,5 +408,4 @@ namespace hooray {
 
         EndMode2D();
     }
-
 }

@@ -3,25 +3,24 @@
 #include "components.hpp"
 
 namespace hooray {
-
     class Camera2D {
     public:
-        Camera2D& set_offset(float x, float y) {
+        Camera2D &set_offset(float x, float y) {
             offset_ = {x, y};
             return *this;
         }
 
-        Camera2D& set_target(float x, float y) {
+        Camera2D &set_target(float x, float y) {
             target_ = {x, y};
             return *this;
         }
 
-        Camera2D& set_rotation(float degrees) {
+        Camera2D &set_rotation(float degrees) {
             rotation_ = degrees;
             return *this;
         }
 
-        Camera2D& set_zoom(float zoom) {
+        Camera2D &set_zoom(float zoom) {
             zoom_ = zoom;
             return *this;
         }
@@ -37,5 +36,4 @@ namespace hooray {
         float rotation_{0.0f};
         float zoom_{1.0f};
     };
-
 }
